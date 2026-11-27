@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console | Flippix</title>
+<meta name="description" content="The Flippix console: live network overview, endpoints, RPC playground, endpoint test, validators, rewards, node planner and the pump kit.">
+<meta name="theme-color" content="#FFF7EA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap console" id="main">
+  <aside>
+    <nav class="side" id="side" aria-label="Console">
+      <a href="#overview" style="--c:var(--pink)"><i></i>Overview</a>
+      <a href="#endpoints" style="--c:var(--orange)"><i></i>Endpoints</a>
+      <a href="#playground" style="--c:var(--yellow)"><i></i>Playground</a>
+      <a href="#latency" style="--c:var(--green)"><i></i>Endpoint test</a>
+      <a href="#validators" style="--c:var(--cyan)"><i></i>Validators</a>
+      <a href="#rewards" style="--c:var(--blue)"><i></i>Rewards</a>
+      <a href="#planner" style="--c:var(--violet)"><i></i>Node planner</a>
+      <a href="#pump" style="--c:var(--pink)"><i></i>Pump kit <span class="chip" style="font-size:10px;padding:2px 6px;margin-left:auto;background:var(--yellow)">NEW</span></a>
+    </nav>
+    <div class="side-note">
+      <b><span class="dot" id="sideDot"></span><span id="sideOnline">Checking networks…</span></b>
+      Preview mode. Requests go to public nodes straight from your browser, so keep heavy traffic light for now.
+      <div style="margin-top:10px"><a class="link" href="guide.html">Read the guide</a></div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section class="pane" id="p-overview">
+      <div class="pane-head">
+        <h1>Overview</h1>
+        <p>Every network at a glance, plus the endpoints you created in this browser.</p>
+        <a class="btn btn-ink btn-sm" href="#endpoints">New endpoint</a>
+      </div>
+      <div class="stats">
+        <div><small>Networks online</small><b id="ovOnline">– / 14</b></div>
+        <div><small>Fastest reply</small><b id="ovFast">– ms</b><em id="ovFastNet">&nbsp;</em></div>
+        <div><small>Your endpoints</small><b id="ovEps">0</b><em><a class="link" href="#endpoints">Manage</a></em></div>
+        <div><small>Requests from your endpoints</small><b id="ovReqs">0</b><em>Sent from this browser</em></div>
+      </div>
+      <div class="panel tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Network</th><th>State</th><th class="r">Latest block</th><th class="r">Base fee</th><th class="r">Reply</th><th>Recent checks</th></tr></thead>
+          <tbody id="ovRows"></tbody>
+        </table>
+      </div>
+      <div class="quick">
+        <a href="#playground" style="--c:var(--yellow)"><span class="chip" style="background:var(--yellow)">RPC</span><b>Send a request</b><span>Pick a method, press send, read the answer.</span></a>
+        <a href="#latency" style="--c:var(--green)"><span class="chip" style="background:var(--green)">Speed</span><b>Test an endpoint</b><span>Compare any link, ours or someone else's.</span></a>
+        <a href="#rewards" style="--c:var(--blue)"><span class="chip" style="background:var(--blue);color:#fff">Stake</span><b>Estimate rewards</b><span>See what a stake might earn over time.</span></a>
+        <a href="#pump" style="--c:var(--pink)"><span class="chip" style="background:var(--pink)">Solana</span><b>Inspect a coin</b><span>Check a pump.fun mint before you buy.</span></a>
+      </div>
+    </section>
+
+    <!-- ENDPOINTS -->
+    <section class="pane" id="p-endpoints">
+      <div class="pane-head">
+        <h1>Endpoints</h1>
+        <p>Each endpoint is a saved link to one network, with its own pixel badge so you can tell them apart. They are stored in this browser only, so keep a copy if you need them elsewhere.</p>
+      </div>
+      <form class="form-row" id="epForm">
+        <div class="field"><label for="epNet">Network</label><select class="select input" id="epNet"></select></div>
+        <div class="field"><label for="epName">Name</label><input class="input" id="epName" placeholder="Optional, for example My trading bot" maxlength="40"></div>
+        <button class="btn btn-ink" type="submit">Create endpoint</button>
+      </form>
+      <div id="epList"></div>
+      <p class="muted" style="font-size:13px;margin-top:18px">Preview: endpoints currently point at the public node for each network. Private Flippix gateway links with their own keys switch on after launch, and your saved endpoints will move over.</p>
+    </section>
+
+    <!-- PLAYGROUND -->
+    <section class="pane" id="p-playground">
+      <div class="pane-head">
+        <h1>Playground</h1>
+        <p>Send real requests to any network. Start from an example, then change whatever you like.</p>
+      </div>
+      <div class="pg">
+        <div>
+          <div class="field"><label for="pgNet">Network</label><select class="select input" id="pgNet"></select></div>
+          <div class="field"><label>Examples</label><div class="pills" id="pgEx"></div></div>
+          <div class="field"><label for="pgMethod">Method</label><input class="input mono" id="pgMethod" spellcheck="false"></div>
+          <div class="field"><label for="pgParams">Parameters (JSON array)</label><textarea class="input" id="pgParams" spellcheck="false"></textarea></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="muted" style="font-size:13px">Ctrl + Enter sends the request.</span><button class="btn btn-ink" id="pgSend">Send request</button></div>
+          <div class="field" style="margin-top:22px"><label>Recent requests</label><div class="recent" id="pgRecent"></div></div>
+        </div>
+        <div>
+          <div class="field"><label>Answer <span class="muted mono" id="pgMs"></span></label><pre class="code" id="pgOut" style="min-height:240px">Press send and the answer shows up here.</pre></div>
+          <div class="field"><label>Same request in curl <button class="pill" id="pgCopy" style="margin-left:6px;padding:3px 8px;font-size:12px">Copy</button></label><pre class="code" id="pgCurl" style="background:#2A2342"></pre></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATENCY -->
+    <section class="pane" id="p-latency">
+      <div class="pane-head">
+        <h1>Endpoint test</h1>
+        <p>Twelve requests in a row, timed from your own browser. Test any of our networks or paste another public link.</p>
+      </div>
+      <div class="panel" style="padding:20px">
+        <div class="seg" id="latMode"><button class="on" data-m="net">Flippix network</button><button data-m="url">Any other link</button></div>
+        <div class="inline" style="margin-top:16px;align-items:end">
+          <div class="field" style="flex:1;margin:0" id="latNetWrap"><label for="latNet">Network</label><select class="select input" id="latNet"></select></div>
+          <div class="field" style="flex:1;margin:0;display:none" id="latUrlWrap"><label for="latUrl">Link (EVM or Solana JSON-RPC)</label><input class="input mono" id="latUrl" placeholder="https://…"></div>
+          <button class="btn btn-ink" id="latRun">Run test</button>
+        </div>
+      </div>
+      <div class="stats" style="margin-top:18px">
+        <div><small>Typical time</small><b id="latMed">–</b></div>
+        <div><small>Fastest</small><b id="latMin">–</b></div>
+        <div><small>Slowest</small><b id="latMax">–</b></div>
+        <div><small>Answered</small><b id="latOk">–</b></div>
+      </div>
+      <div class="panel" style="padding:20px">
+        <div class="muted" style="font-size:14px">Time for each request, in order</div>
+        <div class="lat-rows" id="latRows"></div>
+        <p class="muted" style="font-size:13px;margin:14px 0 0">The fastest request is marked in pink. The first one is often slower because the connection is still opening.</p>
+      </div>
+    </section>
+
+    <!-- VALIDATORS -->
+    <section class="pane" id="p-validators">
+      <div class="pane-head">
+        <h1>Validators</h1>
+        <p>Search live validator sets. Everything here is read from the chain, nothing is ranked by us.</p>
+      </div>
+      <div class="panel" style="padding:18px 20px">
+        <div class="tabs" id="vTabs"></div>
+        <input class="input" id="vSearch" placeholder="Search by name or address">
+      </div>
+      <div class="stats" style="margin-top:18px">
+        <div><small>Validators</small><b id="vCount">–</b></div>
+        <div><small>Active now</small><b id="vActive">–</b></div>
+        <div><small>Total staked</small><b id="vStake">–</b><em id="vSym"></em></div>
+        <div><small>Matches</small><b id="vMatch">–</b></div>
+      </div>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1.5px solid var(--line);gap:12px;flex-wrap:wrap">
+          <label class="chk" style="margin:0;padding:6px 10px"><input type="checkbox" id="vActiveOnly"> <span>Active only</span></label>
+          <div class="inline" style="align-items:center"><span class="muted" style="font-size:14px">Sort</span><select class="select input" id="vSort" style="width:auto;padding:8px 12px"><option value="stake">Most stake</option><option value="fee">Lowest fee</option></select></div>
+        </div>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Validator</th><th class="r">Stake</th><th class="r">Share</th><th class="r">Fee</th><th>State</th></tr></thead><tbody id="vRows"></tbody></table></div>
+        <div style="padding:14px;text-align:center"><button class="btn btn-sm" id="vMore" style="display:none">Show more</button></div>
+      </div>
+    </section>
+
+    <!-- REWARDS -->
+    <section class="pane" id="p-rewards">
+      <div class="pane-head">
+        <h1>Rewards</h1>
+        <p>A simple estimate. The starting rates are rough guides, so replace them with the current rate of your network.</p>
+      </div>
+      <div class="rw">
+        <div class="panel" style="padding:20px">
+          <div class="field"><label for="rwNet">Network</label><select class="select input" id="rwNet"></select></div>
+          <div class="field"><label for="rwAmt">Amount <span id="rwSym"></span></label><input class="input" type="number" id="rwAmt" min="0" step="any"></div>
+          <div class="field"><label for="rwRate">Yearly rate (%)</label><input class="input" type="number" id="rwRate" min="0" step="0.1"></div>
+          <div class="field"><label for="rwFee">Validator fee (%)</label><input class="input" type="number" id="rwFee" min="0" max="100" step="0.5"></div>
+          <div class="field"><label for="rwYears">Time (years)</label><input class="input" type="number" id="rwYears" min="1" max="20" step="1" value="3"></div>
+          <label class="chk"><input type="checkbox" id="rwComp" checked> <span>Add rewards back every month</span></label>
+          <div class="field"><label for="rwPrice">Price of 1 <span class="rwSym2"></span> in USD (optional, you type it)</label><input class="input" type="number" id="rwPrice" min="0" step="any" placeholder="Leave empty to skip dollars"></div>
+        </div>
+        <div>
+          <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+            <div><small id="rwAfterLbl">Rewards after 3 years</small><b id="rwTotal">–</b><em id="rwUsd"></em></div>
+            <div><small>Average per month</small><b id="rwMonth">–</b></div>
+            <div><small>Rate after the fee</small><b id="rwNetRate">–</b><em id="rwKeep"></em></div>
+          </div>
+          <div class="panel" style="padding:20px"><div class="muted" style="font-size:14px;margin-bottom:10px">Rewards over time</div><div id="rwChart"></div></div>
+          <div class="panel tbl-wrap" style="margin-top:18px"><table class="tbl"><thead><tr><th>After</th><th class="r">Rewards</th><th class="r">Total holding</th></tr></thead><tbody id="rwRows"></tbody></table></div>
+          <p class="muted" style="font-size:13px;margin-top:14px">This is an estimate, not a promise. Rates change, prices move and staking carries risk. Not financial advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANNER -->
+    <section class="pane" id="p-planner">
+      <div class="pane-head">
+        <h1>Node planner</h1>
+        <p>Pick a network and a node type. You get a shopping list and a checklist you can tick off. Your ticks are saved in this browser.</p>
+      </div>
+      <div class="panel" style="padding:20px;display:flex;gap:16px;flex-wrap:wrap;align-items:end">
+        <div class="field" style="margin:0;min-width:240px;flex:1"><label for="plNet">Network</label><select class="select input" id="plNet"></select></div>
+        <div class="seg" id="plType"><button class="on" data-t="full">Full node</button><button data-t="archive">Archive node</button></div>
+      </div>
+      <p class="muted" id="plTypeNote" style="font-size:14px;margin:12px 0 18px"></p>
+      <h3 style="margin-bottom:12px">Shopping list</h3>
+      <div class="shop" id="plShop"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:28px 0 12px"><h3>Checklist</h3><span class="chip" id="plCount">0 / 8</span></div>
+      <div id="plChecks"></div>
+      <p class="muted" style="font-size:13px;margin-top:14px">Specs are starting points and grow as chains grow. Confirm with the client documentation before you buy. Not ready for hardware? <a class="link" href="#endpoints">Use an endpoint instead</a></p>
+    </section>
+
+    <!-- PUMP KIT -->
+    <section class="pane" id="p-pump">
+      <div class="pane-head">
+        <h1>Pump kit</h1>
+        <p>Read-only Solana tools for pump.fun days. Check a coin's powers, watch the network and see how busy the pump.fun program is right now.</p>
+      </div>
+      <div id="kitRoot"></div>
+      <div class="panel" style="padding:22px;margin-top:20px">
+        <h3 style="margin-bottom:8px">Wallet lookup</h3>
+        <p class="muted" style="margin:0 0 14px">Paste any Solana wallet to see its SOL balance and latest transactions, straight from the chain.</p>
+        <form class="inline" id="wlForm"><input class="input mono" id="wlAddr" placeholder="Wallet address…" spellcheck="false" aria-label="Wallet address"><button class="btn btn-ink">Look up</button></form>
+        <div id="wlOut"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="core.js"></script>
+<script src="kit.js"></script>
+<script src="console.js"></script>
+</body>
+</html>

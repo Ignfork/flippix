@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status | Flippix</title>
+<meta name="description" content="Live status of every network Flippix serves. Each chain is asked for its newest block once a minute.">
+<meta name="theme-color" content="#FFF7EA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="page-hero" style="padding-bottom:30px">
+    <div class="wrap st-head">
+      <div>
+        <div class="eyebrow"><i style="background:var(--green)" id="eyeDot"></i>Status</div>
+        <h1 class="h-lg" id="headline">Checking every network…</h1>
+        <p class="lede">Each network is asked for its newest block once a minute, from your browser. This page shows exactly what came back.</p>
+      </div>
+      <div style="text-align:right">
+        <div class="muted" style="font-size:14px" id="last">Last check –</div>
+        <button class="btn btn-sm" id="now" style="margin-top:10px">Check now</button>
+      </div>
+    </div>
+  </section>
+  <section style="padding-bottom:40px">
+    <div class="wrap">
+      <div class="stats" id="sum">
+        <div><small>Answering</small><b id="sOk">–</b></div>
+        <div><small>Slow (over 1.5 s)</small><b id="sSlow">–</b></div>
+        <div><small>No answer</small><b id="sBad">–</b></div>
+        <div><small>Typical reply</small><b id="sMed">–</b></div>
+      </div>
+      <div class="panel tbl-wrap">
+        <table class="tbl"><thead><tr><th>Network</th><th>State</th><th class="r">Latest block</th><th class="r">Reply</th><th>Last 30 checks</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:16px;font-size:14px" class="muted">
+        <span><i class="sw" style="background:var(--green);display:inline-block"></i> Online</span>
+        <span><i class="sw" style="background:var(--yellow);display:inline-block"></i> Slow, over 1.5 s</span>
+        <span><i class="sw" style="background:var(--pink);display:inline-block"></i> No answer</span>
+        <span>Taller bars took longer. History starts fresh each time you open this page.</span>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="core.js"></script>
+<script>
+mountChrome('status');
+const rows = document.getElementById('rows'), R = {};
+rows.innerHTML = NETWORKS.map(n => `<tr><td><span class="nmc">${pixelBadge(n,24)}${n.name}</span></td><td><span class="dot" id="d-${n.id}" style="background:#ccc;box-shadow:none"></span> <span id="t-${n.id}" style="font-size:14px">Checking</span></td><td class="r"><span id="b-${n.id}">–</span></td><td class="r mono" style="font-size:13px" id="m-${n.id}">–</td><td><div class="hist" id="h-${n.id}">${'<i class="none"></i>'.repeat(30)}</div></td></tr>`).join('');
+NETWORKS.forEach(n => R[n.id] = new Roller(document.getElementById('b-'+n.id)));
+function summary(){
+  const st = NETWORKS.map(n=>Heads.state[n.id]).filter(Boolean);
+  const ok = st.filter(s=>s.ok&&s.ms<=1500).length, slow = st.filter(s=>s.ok&&s.ms>1500).length, bad = st.filter(s=>!s.ok).length;
+  const ms = st.filter(s=>s.ok).map(s=>s.ms).sort((a,b)=>a-b);
+  document.getElementById('sOk').textContent = ok; document.getElementById('sSlow').textContent = slow; document.getElementById('sBad').textContent = bad;
+  document.getElementById('sMed').textContent = ms.length ? ms[Math.floor(ms.length/2)]+' ms' : '–';
+  document.getElementById('last').textContent = 'Last check ' + new Date().toLocaleTimeString();
+  if (st.length === NETWORKS.length){
+    const h = document.getElementById('headline');
+    h.innerHTML = bad===0 && slow===0 ? 'All networks are <span class="hl">answering.</span>' : bad===0 ? `All answering, ${slow} a little slow.` : `${bad} network${bad>1?'s are':' is'} not answering right now.`;
+    document.getElementById('eyeDot').style.background = bad ? 'var(--pink)' : slow ? 'var(--yellow)' : 'var(--green)';
+  }
+}
+Heads.on((n, s) => {
+  const d = document.getElementById('d-'+n.id); d.style.cssText=''; d.className = 'dot' + (s.ok ? (s.ms>1500?' slow':'') : ' bad');
+  document.getElementById('t-'+n.id).textContent = s.ok ? (s.ms>1500?'Slow':'Online') : 'No answer';
+  if (s.ok){ R[n.id].set(s.height); document.getElementById('m-'+n.id).textContent = s.ms+' ms'; } else document.getElementById('m-'+n.id).textContent = '–';
+  const hist = s.hist.slice(-30); const max = Math.max(...hist.filter(h=>h.ok).map(h=>h.ms), 400);
+  document.getElementById('h-'+n.id).innerHTML = '<i class="none"></i>'.repeat(30-hist.length) + hist.map(h=>`<i class="${!h.ok?'bad':h.ms>1500?'slow':''}" style="height:${h.ok?Math.max(20,h.ms/max*100):100}%" title="${new Date(h.t).toLocaleTimeString()} · ${h.ok?h.ms+' ms':'No answer'}"></i>`).join('');
+  summary();
+});
+Heads.start(null, 60000);
+document.getElementById('now').onclick = () => NETWORKS.forEach((n,i)=>setTimeout(()=>Heads.pollOne(n), i*100));
+</script>
+</body>
+</html>

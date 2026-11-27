@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$FLIPPIX | Flippix</title>
+<meta name="description" content="$FLIPPIX is Flippix's coin on Solana: a fair launch on pump.fun with 1B supply, no presale and no team allocation.">
+<meta name="theme-color" content="#FFF7EA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .tk-hero{padding:150px 0 70px;position:relative;overflow:hidden}
+  .tk-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+  .coin{aspect-ratio:1;max-width:460px;margin-left:auto;position:relative}
+  .coin svg{width:100%;height:100%}
+  .spin{animation:coinspin 6s linear infinite;transform-origin:center;transform-box:fill-box}
+  @keyframes coinspin{0%{transform:scaleX(1)}25%{transform:scaleX(.08)}50%{transform:scaleX(-1)}75%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
+  .faq details{border-bottom:1.5px solid var(--line);padding:18px 4px}
+  .faq summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+  .faq summary::after{content:"+";font-family:var(--mono);font-size:22px;line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{color:var(--ink2);margin:12px 0 0;max-width:760px}
+  .warn{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .warn div{padding:22px;border-radius:18px;background:var(--paper);border:1.5px solid var(--ink)}
+  .warn b{display:block;font-size:18px;margin:10px 0 6px}
+  .warn p{margin:0;color:var(--ink2);font-size:15px}
+  @media (max-width:900px){.tk-grid,.warn{grid-template-columns:1fr}.coin{margin:0 auto;max-width:320px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="tk-hero">
+    <div class="wrap tk-grid">
+      <div>
+        <div class="eyebrow"><i style="background:var(--yellow)"></i>The coin</div>
+        <h1 class="h-xl"><span class="pix" style="font-size:.78em;letter-spacing:0">$FLIPPIX</span><br>keeps the pixels lit.</h1>
+        <p class="lede" style="margin-top:18px">A fair launch on pump.fun. No presale, no whitelist and no team bag. Everyone buys from the same bonding curve at the same rules.</p>
+        <div class="hero-btns" style="margin-top:26px">
+          <a class="btn btn-pink" id="buyBtn" target="_blank" rel="noopener">Contract drops on X</a>
+          <a class="btn" href="#verify">Verify the contract</a>
+        </div>
+        <div style="margin-top:22px"><div class="contract-chip" id="cchip" role="button" tabindex="0"></div></div>
+      </div>
+      <div class="coin" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <ellipse cx="200" cy="370" rx="120" ry="14" fill="rgba(27,21,48,.12)"/>
+          <g class="spin">
+            <circle cx="200" cy="190" r="160" fill="#1B1530"/>
+            <circle cx="200" cy="190" r="146" fill="#FFD23F" stroke="#1B1530" stroke-width="5"/>
+            <circle cx="200" cy="190" r="122" fill="none" stroke="#1B1530" stroke-width="3" stroke-dasharray="6 9"/>
+            <g id="coinFace"></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow"><i style="background:var(--pink)"></i>Launch parameters</div><h2 class="h-lg">Standard pump.fun rules. Nothing hidden.</h2><p class="lede">These are the settings every pump.fun coin is created with. You can check every one of them on-chain the moment the contract is live.</p></div></div>
+      <div class="spec">
+        <div style="--c:var(--violet)"><small>Chain</small><b>Solana</b><p>Fast blocks and tiny fees, our home network.</p></div>
+        <div style="--c:var(--green)"><small>Launchpad</small><b>pump.fun</b><p>Created and traded on the pump.fun bonding curve.</p></div>
+        <div style="--c:var(--yellow)"><small>Total supply</small><b>1,000,000,000</b><p>Fixed at creation. No more can ever be made.</p></div>
+        <div style="--c:var(--cyan)"><small>Decimals</small><b>6</b><p>The pump.fun standard for every coin.</p></div>
+        <div style="--c:var(--pink)"><small>Mint authority</small><b>Revoked</b><p>Nobody, including us, can print new tokens.</p></div>
+        <div style="--c:var(--orange)"><small>Freeze authority</small><b>Revoked</b><p>Nobody can lock the tokens in your wallet.</p></div>
+        <div style="--c:var(--blue)"><small>Presale and whitelist</small><b>None</b><p>The first buy happens on the curve, in public.</p></div>
+        <div style="--c:var(--violet)"><small>Team allocation</small><b>None</b><p>Any tokens the team holds were bought on the curve like everyone else's.</p></div>
+        <div style="--c:var(--green)"><small>After the curve fills</small><b>PumpSwap</b><p>Liquidity moves to a PumpSwap pool automatically.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap jobs">
+      <div class="curve">
+        <div class="muted" style="font-size:13px;margin-bottom:10px">How a bonding curve works · illustration, not live data</div>
+        <svg viewBox="0 0 520 300" style="width:100%;height:auto" id="curveSvg"></svg>
+      </div>
+      <div>
+        <div class="eyebrow"><i style="background:var(--green)"></i>The curve</div>
+        <h2 class="h-lg">Every buy flips the next pixel up.</h2>
+        <p class="lede" style="margin-top:14px">On pump.fun there is no order book at the start. A formula sets the price: each buy moves it a little higher, each sell a little lower. When enough has been bought, the curve is complete and the coin graduates to a PumpSwap pool.</p>
+        <p class="muted" style="margin-top:14px">We do not show a price or market cap on this site. Check pump.fun or a chart site once the coin is live.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow"><i style="background:var(--blue)"></i>What it's for</div><h2 class="h-lg">Holder perks, rolling out after launch.</h2><p class="lede">These are our plans for $FLIPPIX holders. They ship in stages, and we'll post each one on X when it goes live.</p></div></div>
+      <div class="road">
+        <div style="--c:var(--pink)"><span class="ph">Phase 1 · Launch</span><b>Fair launch</b><ul><li>Coin created on pump.fun</li><li>Contract posted on X only</li><li>Console, status and pump kit live for everyone, free</li></ul></div>
+        <div style="--c:var(--yellow)"><span class="ph">Phase 2 · Gateway</span><b>Private links</b><ul><li>Flippix gateway links with your own key</li><li>Holders get higher request limits</li><li>Usage charts per endpoint</li></ul></div>
+        <div style="--c:var(--green)"><span class="ph">Phase 3 · Vote</span><b>Holders pick</b><ul><li>Vote on the next network we add</li><li>Holder-only early access to new tools</li><li>More pump kit checks</li></ul></div>
+        <div style="--c:var(--cyan)"><span class="ph">Phase 4 · Metal</span><b>Our own nodes</b><ul><li>Creator fees go toward dedicated node hardware</li><li>A Flippix Solana validator</li><li>Public uptime reports</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="verify" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow"><i style="background:var(--green)"></i>Verify, don't trust</div><h2 class="h-lg">Check $FLIPPIX yourself.</h2><p class="lede">Paste the contract from our X. We read the mint straight from Solana and show you its powers.</p></div></div>
+      <div class="card" style="padding:26px">
+        <form class="inline" id="vf"><input class="input mono" id="vi" placeholder="Paste the $FLIPPIX contract from X…" spellcheck="false" aria-label="Contract address"><button class="btn btn-ink">Verify</button></form>
+        <div id="vo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap">
+      <h2 class="h-lg" style="margin-bottom:28px">Stay safe out there.</h2>
+      <div class="warn">
+        <div><span class="chip" style="background:var(--pink)">Rule 1</span><b>One source for the contract</b><p>The only real $FLIPPIX contract is the one posted on <a class="link" href="https://x.com/FlippixSol" target="_blank" rel="noopener">@FlippixSol</a>. Copycats with the same name appear fast.</p></div>
+        <div><span class="chip" style="background:var(--yellow)">Rule 2</span><b>We never DM first</b><p>Nobody from Flippix will message you about a presale, an airdrop or "support". There is no presale.</p></div>
+        <div><span class="chip" style="background:var(--cyan)">Rule 3</span><b>Never share your seed</b><p>No site, bot or person needs your seed phrase. Flippix tools are read-only and never ask to connect a wallet.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec faq" style="padding-top:20px">
+    <div class="wrap">
+      <h2 class="h-lg" style="margin-bottom:20px">Questions</h2>
+      <details><summary>Where do I find the contract?</summary><p>On our X account, <a class="link" href="https://x.com/FlippixSol" target="_blank" rel="noopener">@FlippixSol</a>, at launch. It is not printed on this site until it's live, so there is no way to copy a wrong one early.</p></details>
+      <details><summary>Is there a presale or whitelist?</summary><p>No. $FLIPPIX starts on the pump.fun bonding curve like every other pump.fun coin, and anyone can buy the first token.</p></details>
+      <details><summary>How much does the team hold?</summary><p>There is no team allocation at creation. If the team holds any $FLIPPIX, it was bought on the curve in public.</p></details>
+      <details><summary>Do I need $FLIPPIX to use the console?</summary><p>No. The console, status page, guide and pump kit are free and open. Holder perks add on top of that as they roll out.</p></details>
+      <details><summary>Is this financial advice?</summary><p>No. Memecoins are very risky and can go to zero. Only use money you can afford to lose, and do your own checks.</p></details>
+    </div>
+  </section>
+</main>
+<script src="core.js"></script>
+<script src="kit.js"></script>
+<script>
+mountChrome('token');
+contractChip(document.getElementById('cchip'));
+const buy = document.getElementById('buyBtn');
+if (FLIPPIX.contract){ buy.href = 'https://pump.fun/coin/' + FLIPPIX.contract; buy.textContent = 'Buy on pump.fun'; document.getElementById('vi').value = FLIPPIX.contract; }
+else { buy.href = FLIPPIX.x; buy.innerHTML = `${X_ICON} Contract drops on ${FLIPPIX.xHandle}`; buy.classList.add('x-cta'); }
+
+// coin face: pixel F
+(function(){
+  const F = ['11110','10000','11100','10000','10000']; let g = '';
+  const s = 26, ox = 200 - 2.5*s, oy = 190 - 2.5*s;
+  F.forEach((r,y)=>[...r].forEach((b,x)=>{ if (b==='1') g += `<rect x="${ox+x*s+2}" y="${oy+y*s+2}" width="${s-4}" height="${s-4}" rx="4" fill="${PALETTE[(x+y)%7]}" stroke="#1B1530" stroke-width="3"/>`; }));
+  document.getElementById('coinFace').innerHTML = g;
+})();
+
+// illustrative curve made of stepped pixels
+(function(){
+  const W=520,H=300,p=30; let g = `<line x1="${p}" y1="${H-p}" x2="${W-p}" y2="${H-p}" stroke="#1B1530" stroke-width="2"/><line x1="${p}" y1="${p}" x2="${p}" y2="${H-p}" stroke="#1B1530" stroke-width="2"/>`;
+  const N = 26;
+  for (let i=0;i<N;i++){ const x = p + i*(W-2*p)/N, f = Math.pow((i+1)/N, 2.2), h = f*(H-2*p);
+    g += `<rect x="${x+2}" y="${H-p-h}" width="${(W-2*p)/N-4}" height="${h}" rx="3" fill="${PALETTE[i%7]}" stroke="#1B1530" stroke-width="1.5"><animate attributeName="height" from="0" to="${h}" dur="1s" begin="${i*0.04}s" fill="freeze"/><animate attributeName="y" from="${H-p}" to="${H-p-h}" dur="1s" begin="${i*0.04}s" fill="freeze"/></rect>`; }
+  g += `<text x="${W-p}" y="${H-8}" font-size="12" text-anchor="end" fill="#7A7490">tokens bought →</text><text x="${p+6}" y="${p+4}" font-size="12" fill="#7A7490">price ↑</text>`;
+  g += `<g transform="translate(${W-p-120},${p+20})"><rect width="118" height="30" rx="8" fill="#1B1530"/><text x="59" y="20" font-size="12" text-anchor="middle" fill="#FFD23F" font-family="monospace">→ PumpSwap</text></g>`;
+  document.getElementById('curveSvg').innerHTML = g;
+})();
+
+document.getElementById('vf').addEventListener('submit', async e => {
+  e.preventDefault(); const out = document.getElementById('vo');
+  out.innerHTML = '<p class="muted">Reading the mint from Solana…</p>';
+  try { const m = await inspectMint(document.getElementById('vi').value); renderMint(out, m);
+    if (FLIPPIX.contract) out.insertAdjacentHTML('afterbegin', `<div class="verdict" style="margin-bottom:6px;background:${m.addr===FLIPPIX.contract?'#E6FAF0':'#FFE8F1'}">${m.addr===FLIPPIX.contract ? '✓ This matches the official $FLIPPIX contract.' : '✕ This is NOT the official $FLIPPIX contract.'}</div>`);
+  } catch(err){ out.innerHTML = `<div class="verdict" style="background:#FFF4D1">⚠️ <span>${esc(err.message)}</span></div>`; }
+});
+</script>
+</body>
+</html>

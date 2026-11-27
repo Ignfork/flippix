@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Networks | Flippix</title>
+<meta name="description" content="Fourteen networks, one console. Live block heights, chain IDs, gas and node software for every chain Flippix serves.">
+<meta name="theme-color" content="#FFF7EA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="row">
+        <div>
+          <div class="eyebrow"><i style="background:var(--blue)"></i>Networks</div>
+          <h1 class="h-xl">Fourteen chains.<br><span class="rainbow-text">One palette.</span></h1>
+          <p class="lede">Every card is live. Click one for its chain ID, gas, node software, block speed and a link you can paste into your app.</p>
+        </div>
+        <div class="seg" id="filter"><button class="on" data-f="all">All</button><button data-f="svm">Solana</button><button data-f="l1">EVM L1</button><button data-f="l2">Layer 2</button></div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-bottom:100px">
+    <div class="wrap"><div class="net-grid" id="grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))"></div></div>
+  </section>
+</main>
+<div class="drawer-bg" id="dbg"></div>
+<aside class="drawer" id="drawer" aria-label="Network details"><button class="close" id="dclose" aria-label="Close">✕</button><div id="dbody"></div></aside>
+
+<script src="core.js"></script>
+<script>
+mountChrome('networks');
+const L2 = ['base','arbitrum','optimism','linea','scroll','unichain'];
+const kind = (n) => n.type==='svm' ? 'svm' : L2.includes(n.id) ? 'l2' : 'l1';
+const grid = document.getElementById('grid'), rollers = {}, strip = {};
+grid.innerHTML = NETWORKS.map(n => `
+  <a class="net-card" href="#${n.id}" id="c-${n.id}" data-k="${kind(n)}" style="--c:${n.color};min-height:190px">
+    <span class="sweep"></span>
+    <div class="top">${pixelBadge(n,38)}<span class="chip chip-soft">${kind(n)==='svm'?'SVM':kind(n)==='l2'?'Layer 2':'Layer 1'}</span></div>
+    <div><div class="nm" style="font-size:18px">${n.name}</div><div class="blk mono" id="b-${n.id}">–</div></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px" class="muted"><span id="ms-${n.id}">– ms</span><span>~${n.blockTime}s blocks</span></div>
+    <div class="flipstrip" id="s-${n.id}">${'<i></i>'.repeat(12)}</div>
+  </a>`).join('');
+NETWORKS.forEach(n => rollers[n.id] = new Roller(document.getElementById('b-'+n.id)));
+document.getElementById('filter').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#filter button').forEach(x=>x.classList.toggle('on',x===b));
+  grid.querySelectorAll('.net-card').forEach(c => c.style.display = (b.dataset.f==='all' || c.dataset.k===b.dataset.f) ? '' : 'none'); });
+
+const seen = {};
+Heads.on((n, s, delta) => {
+  if (!s.ok){ document.getElementById('ms-'+n.id).textContent = 'No answer'; return; }
+  rollers[n.id].set(s.height); document.getElementById('ms-'+n.id).textContent = s.ms+' ms';
+  if (!seen[n.id]) seen[n.id] = { first:s.height, t:Date.now() };
+  if (delta>0){ const c = document.getElementById('c-'+n.id); c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit');
+    const cells = [...document.getElementById('s-'+n.id).children]; let p = strip[n.id]||0; if (p>=12){ cells.forEach(i=>i.classList.remove('on')); p=0; }
+    const add = Math.min(delta, 12-p); for (let i=0;i<add;i++) cells[p+i].classList.add('on'); strip[n.id] = p+Math.max(1,add); }
+  if (current === n.id) fillLive(n);
+});
+Heads.start(null, 6000);
+
+/* ---------- Drawer ---------- */
+let current = null;
+const drawer = document.getElementById('drawer'), dbg = document.getElementById('dbg'), body = document.getElementById('dbody');
+function fillLive(n){
+  const s = Heads.state[n.id]; if (!s) return;
+  const el = document.getElementById('d-live'); if (!el) return;
+  const sn = seen[n.id]; const secs = (Date.now()-sn.t)/1000; const made = s.height - sn.first;
+  el.innerHTML = `<div><small>Latest block</small><b class="mono">${fmt(s.height)}</b></div><div><small>Reply time</small><b>${s.ms} ms</b></div>
+    <div><small>Blocks since you opened this</small><b>${fmt(made)}</b></div><div><small>Measured block time</small><b>${made>1 ? (secs/made).toFixed(2)+'s' : 'measuring…'}</b></div>`;
+}
+async function openNet(id){
+  const n = NET[id]; if (!n) return; current = id;
+  body.innerHTML = `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px">${pixelBadge(n,56)}<div><h2 style="font-size:30px">${n.name}</h2><span class="muted">${n.type==='svm'?'Solana Virtual Machine':'EVM chain'} · ${n.sym}</span></div></div>
+    <div class="kv" id="d-live"></div>
+    <div class="kv" id="d-more"><div><small>Chain ID</small><b id="d-cid">…</b></div><div><small>${n.type==='svm'?'Base fee':'Gas price'}</small><b id="d-gas">…</b></div><div style="grid-column:1/-1"><small>Node software answering</small><b id="d-soft" class="mono" style="font-size:13px">…</b></div></div>
+    <h4 style="margin:24px 0 8px">Paste this into your app</h4>
+    <div class="inline"><input class="input mono" readonly value="${n.url}" style="font-size:13px"><button class="btn btn-sm" id="d-copy">Copy</button></div>
+    <p class="muted" style="font-size:13px">Preview: this is the public node we read from. Private Flippix links switch on after launch.</p>
+    <h4 style="margin:24px 0 8px">Common clients</h4><p style="margin:0;color:var(--ink2)">${n.client}</p>
+    <div class="hero-btns" style="margin-top:26px"><a class="btn btn-ink" href="console.html#playground?net=${n.id}">Open in playground</a><a class="btn" href="console.html#planner">Plan a node</a><a class="btn" href="${n.explorer.replace(/\/block\/$/,'')}" target="_blank" rel="noopener">Explorer ↗</a></div>`;
+  document.getElementById('d-copy').onclick = () => copy(n.url, 'Link copied');
+  drawer.classList.add('open'); dbg.classList.add('open');
+  fillLive(n);
+  if (n.type==='svm'){
+    document.getElementById('d-cid').textContent = 'mainnet-beta'; document.getElementById('d-gas').textContent = '5,000 lamports / signature';
+    rpc(n,'getVersion',[]).then(r=>document.getElementById('d-soft').textContent = 'solana-core '+r.result['solana-core']).catch(()=>document.getElementById('d-soft').textContent='Not shared');
+  } else {
+    rpc(n,'eth_chainId',[]).then(r=>document.getElementById('d-cid').textContent = parseInt(r.result,16)).catch(()=>document.getElementById('d-cid').textContent = n.chainId);
+    rpc(n,'eth_gasPrice',[]).then(r=>document.getElementById('d-gas').textContent = gwei(r.result)).catch(()=>document.getElementById('d-gas').textContent='–');
+    rpc(n,'web3_clientVersion',[]).then(r=>document.getElementById('d-soft').textContent = r.result).catch(()=>document.getElementById('d-soft').textContent='Not shared by this node');
+  }
+}
+function closeNet(){ drawer.classList.remove('open'); dbg.classList.remove('open'); current = null; if (location.hash) history.replaceState(null,'',location.pathname); }
+dbg.onclick = closeNet; document.getElementById("dclose").onclick = closeNet;
+addEventListener('keydown', e => { if (e.key==="Escape") closeNet(); });
+addEventListener('hashchange', () => { const id = location.hash.slice(1); if (NET[id]) openNet(id); });
+if (NET[location.hash.slice(1)]) openNet(location.hash.slice(1));
+</script>
+</body>
+</html>

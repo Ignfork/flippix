@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide | Flippix</title>
+<meta name="description" content="From zero to your first reply. Short walkthroughs for connecting an app, staking, running a node and launch day on pump.fun.">
+<meta name="theme-color" content="#FFF7EA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow"><i style="background:var(--orange)"></i>Guide</div>
+      <h1 class="h-xl">From zero to your<br>first <span class="hl">reply.</span></h1>
+      <p class="lede">Four short walkthroughs. Pick the one that sounds like you and ignore the rest.</p>
+      <div class="hero-btns" style="margin-top:26px">
+        <a class="btn btn-pink" href="#build">Connect an app</a><a class="btn" href="#stake">Stake</a><a class="btn" href="#operate">Run a node</a><a class="btn btn-yellow" href="#launch">Launch day</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="build" style="padding-top:40px">
+    <div class="wrap">
+      <div class="eyebrow"><i style="background:var(--pink)"></i>Walkthrough 1</div>
+      <h2 class="h-lg">Connect an app</h2>
+      <p class="lede" style="margin-top:12px">You need a link, a place to paste it and about two minutes.</p>
+      <div class="g-steps">
+        <div class="g-step"><div class="n" style="background:var(--pink)">1</div><h4>Create a link</h4><p>Open <a class="link" href="console.html#endpoints">Endpoints</a>, pick a network and press create. No email, no password.</p></div>
+        <div class="g-step"><div class="n" style="background:var(--orange)">2</div><h4>Paste it into your code</h4><p>Any library that takes an RPC link will work. Pick your language below.</p></div>
+        <div class="g-step"><div class="n" style="background:var(--yellow)">3</div><h4>Press test</h4><p>The test button in the console sends one real request and tells you which block came back.</p></div>
+        <div class="g-step"><div class="n" style="background:var(--green)">4</div><h4>Watch your usage</h4><p>The same page counts the requests you made from this browser and how long the last one took.</p></div>
+      </div>
+      <div class="panel" style="padding:18px;margin-top:18px">
+        <div class="tabs" id="codeTabs"><button class="on" data-l="curl">curl</button><button data-l="js">JavaScript</button><button data-l="viem">viem</button><button data-l="web3">@solana/web3.js</button><button data-l="py">Python</button></div>
+        <div style="position:relative"><pre class="code" id="code"></pre><button class="pill" id="copyCode" style="position:absolute;top:10px;right:10px;background:#fff">Copy</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stake" style="padding-top:40px">
+    <div class="wrap">
+      <div class="eyebrow"><i style="background:var(--blue)"></i>Walkthrough 2</div>
+      <h2 class="h-lg">Choose a validator</h2>
+      <p class="lede" style="margin-top:12px">Staking means backing a validator with your tokens. Picking well takes five minutes.</p>
+      <div class="g-steps">
+        <div class="g-step"><div class="n" style="background:var(--cyan)">1</div><h4>Open the live list</h4><p>Go to <a class="link" href="console.html#validators">Validators</a> and choose a network. The numbers come straight from the chain.</p></div>
+        <div class="g-step"><div class="n" style="background:var(--blue);color:#fff">2</div><h4>Compare fee and share</h4><p>A fair fee is good. A very large share is not, because it puts too much of the network in one place.</p></div>
+        <div class="g-step"><div class="n" style="background:var(--violet);color:#fff">3</div><h4>Estimate what you might earn</h4><p>Use the <a class="link" href="console.html#rewards">rewards calculator</a> with the current rate of your network.</p></div>
+        <div class="g-step"><div class="n" style="background:var(--pink)">4</div><h4>Stake from your own wallet</h4><p>Use the official wallet or staking page of that network. Flippix never asks for your seed phrase or private key.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="operate" style="padding-top:40px">
+    <div class="wrap">
+      <div class="eyebrow"><i style="background:var(--green)"></i>Walkthrough 3</div>
+      <h2 class="h-lg">Run a node</h2>
+      <p class="lede" style="margin-top:12px">Good for learning, privacy and full control.</p>
+      <div class="g-steps">
+        <div class="g-step"><div class="n" style="background:var(--green)">1</div><h4>Plan the hardware</h4><p>The <a class="link" href="console.html#planner">node planner</a> gives you a list for each network and a checklist to follow.</p></div>
+        <div class="g-step"><div class="n" style="background:var(--yellow)">2</div><h4>Install the client</h4><p>Follow the official client documentation for your network. Start from a snapshot when one exists.</p></div>
+        <div class="g-step"><div class="n" style="background:var(--orange)">3</div><h4>Keep the door closed</h4><p>Never open the RPC port to the whole internet. Only the peer-to-peer port should be public.</p></div>
+        <div class="g-step"><div class="n" style="background:var(--cyan)">4</div><h4>Check its pulse</h4><p>Run the <a class="link" href="console.html#latency">endpoint test</a> against your node and compare it with ours.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="launch" style="padding-top:40px">
+    <div class="wrap">
+      <div class="eyebrow"><i style="background:var(--yellow)"></i>Walkthrough 4 · New</div>
+      <h2 class="h-lg">Launch day on pump.fun</h2>
+      <p class="lede" style="margin-top:12px">Whether you are launching or buying, these four checks take about three minutes and save a lot of regret.</p>
+      <div class="g-steps">
+        <div class="g-step"><div class="n" style="background:var(--yellow)">1</div><h4>Get the contract from the source</h4><p>Only copy a contract from the project's own X account (for $FLIPPIX that's <a class="link" href="https://x.com/FlippixSol" target="_blank" rel="noopener">@FlippixSol</a>). Look-alike coins with the same name show up within minutes.</p></div>
+        <div class="g-step"><div class="n" style="background:var(--green)">2</div><h4>Inspect the mint</h4><p>Paste it into the <a class="link" href="console.html#pump">mint inspector</a>. A pump.fun coin should show 1B supply, 6 decimals and both authorities revoked.</p></div>
+        <div class="g-step"><div class="n" style="background:var(--violet);color:#fff">3</div><h4>Feel the network</h4><p>Check the pump.fun pulse and Solana's live speed. When the program is very busy, transactions fail more often, so expect retries.</p></div>
+        <div class="g-step"><div class="n" style="background:var(--pink)">4</div><h4>Look at the wallet, not the hype</h4><p>Use the wallet lookup to see a creator's recent activity. Fresh wallets and lots of failed transactions deserve a second look.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:40px">
+    <div class="wrap">
+      <h2 class="h-md" style="margin-bottom:20px">If something goes wrong</h2>
+      <div class="panel tbl-wrap"><table class="tbl"><thead><tr><th>Code</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+        <tr><td><span class="chip" style="background:var(--pink)">401</span></td><td>The key is not valid</td><td>Copy the link again from the console.</td></tr>
+        <tr><td><span class="chip" style="background:var(--orange)">403</span></td><td>That method is blocked</td><td>Some heavy methods stay closed on public nodes. Ask a lighter question, or run your own node.</td></tr>
+        <tr><td><span class="chip" style="background:var(--yellow)">429</span></td><td>Too many requests</td><td>Wait a second, or bundle calls together.</td></tr>
+        <tr><td><span class="chip" style="background:var(--cyan)">502</span></td><td>No node answered in time</td><td>Try again, then check the <a class="link" href="status.html">status page</a>.</td></tr>
+        <tr><td><span class="chip" style="background:var(--violet);color:#fff">-32602</span></td><td>Indexed request not allowed</td><td>Methods that scan the whole chain need a private key on public nodes. Use a narrower method.</td></tr>
+      </tbody></table></div>
+      <h2 class="h-md" style="margin:60px 0 20px">Words you will meet</h2>
+      <div class="glossary" id="gloss"></div>
+    </div>
+  </section>
+
+  <section class="cta" style="padding-top:60px">
+    <div class="wrap">
+      <h2 class="h-lg">Leave the pixels on.<br>We'll look after them.</h2>
+      <p>Your first endpoint takes a minute and needs no account.</p>
+      <div class="hero-btns"><a class="btn btn-pink" href="console.html#endpoints">Create an endpoint</a><a class="btn" href="console.html">Open the console</a></div>
+    </div>
+  </section>
+</main>
+<script src="core.js"></script>
+<script>
+mountChrome('guide');
+const E = 'https://ethereum-rpc.publicnode.com', S = 'https://solana-rpc.publicnode.com';
+const CODE = {
+  curl: `curl ${E} \\\n  -H 'content-type: application/json' \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}'`,
+  js: `const res = await fetch('${E}', {\n  method: 'POST',\n  headers: { 'content-type': 'application/json' },\n  body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_blockNumber', params: [] })\n});\nconst { result } = await res.json();\nconsole.log('Newest block', parseInt(result, 16));`,
+  viem: `import { createPublicClient, http } from 'viem';\nimport { mainnet } from 'viem/chains';\n\nconst client = createPublicClient({ chain: mainnet, transport: http('${E}') });\nconsole.log(await client.getBlockNumber());`,
+  web3: `import { Connection, PublicKey } from '@solana/web3.js';\n\nconst conn = new Connection('${S}', 'confirmed');\nconsole.log('Height', await conn.getBlockHeight());\nconst lamports = await conn.getBalance(new PublicKey('YOUR_WALLET'));\nconsole.log('SOL', lamports / 1e9);`,
+  py: `import requests\n\nr = requests.post('${E}', json={\n    'jsonrpc': '2.0', 'id': 1, 'method': 'eth_blockNumber', 'params': []\n})\nprint('Newest block', int(r.json()['result'], 16))`
+};
+let lang = 'curl';
+const show = () => document.getElementById('code').textContent = CODE[lang];
+document.getElementById('codeTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.l; document.querySelectorAll('#codeTabs button').forEach(x=>x.classList.toggle('on',x===b)); show(); });
+document.getElementById('copyCode').onclick = () => copy(CODE[lang], 'Code copied');
+show();
+const G = [['Node','A computer that keeps a copy of a blockchain and checks new blocks.'],['Validator','A node that also signs blocks and earns rewards for it.'],['RPC','The way apps ask a node questions. Short for remote procedure call.'],['Endpoint','The web address where a node listens for those questions.'],['Block','A bundle of transactions added to the chain together.'],['Gas','The fee you pay a network to process a transaction.'],['Staking','Locking tokens to help secure a network and earn rewards.'],['Slashing','Losing part of a stake as a penalty for breaking the rules.'],['Finality','The point where a block can no longer be undone.'],['Bonding curve','pump.fun\'s price formula. Every buy nudges the price up, every sell nudges it down.'],['Mint authority','The power to create more of a token. Revoked means the supply is fixed forever.'],['Freeze authority','The power to lock a wallet\'s tokens. Revoked means nobody can freeze you.'],['Priority fee','An optional tip that helps your Solana transaction land faster when blocks are busy.'],['PumpSwap','The pool a pump.fun coin moves to once its bonding curve fills.'],['Slot','Solana\'s heartbeat. A new one roughly every 0.4 seconds.']];
+document.getElementById('gloss').innerHTML = G.map((g,i)=>`<div style="border-left:5px solid ${PALETTE[i%7]}"><b>${g[0]}</b><span>${g[1]}</span></div>`).join('');
+</script>
+</body>
+</html>
